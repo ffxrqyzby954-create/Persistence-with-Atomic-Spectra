@@ -1,0 +1,344 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+\author{Zhouding Liu}
+\date{}
+
+\newcommand{\cost}{\mathcal F}
+\newcommand{\co}{\operatorname{conv}}
+\hypersetup{pdftitle={Prescribing persistence with a fixed set of spectral atoms},pdfauthor={Zhouding Liu}}
+\title[Prescribing persistence with spectral atoms]{Prescribing persistence with a fixed set of spectral atoms}
+\subjclass[2020]{Primary 60G15. Secondary 60G10, 60G17, 42A75}
+\keywords{Stationary Gaussian process, persistence exponent, pure point spectrum, almost periodic function, sign changes, sampling}
+\begin{document}
+\begin{abstract}
+We prescribe the zero-level persistence exponent of a stationary Gaussian
+process by varying the masses on the fixed set of frequencies
+$\{\pm j^{-4}:j\ge1\}$. The spectral measure has density zero at the
+origin, and the paths are entire and almost periodic on the real line.
+The set of subsequential limits of the normalized negative log probability
+can be any closed interval in $[0,\infty]$, including any singleton.
+The same process realizes the interval in continuous time and at integer
+times. We obtain a uniform approximation to the whole persistence curve
+by using the shortest intervals on which a positive measure can annihilate
+the first $n$ frequencies.
+\end{abstract}
+\maketitle
+
+\section{The range of persistence rates}
+
+For a real centered stationary Gaussian process $X$ define
+\[
+ F_E(T)=-\log\Pp\{X(t)>0\text{ for all }t\in[0,T]\cap E\},
+ \qquad E=\R\ \text{or}\ \Z .
+\]
+Feldheim, Feldheim and Mukherjee \cite[Remarks 1--3]{FFM} discuss
+positivity and existence of persistence exponents. In particular, if
+the spectral measure has a nonzero absolutely continuous part and has
+density zero at the origin, then $F_E(T)/T\to\infty$ under their
+regularity hypotheses. They leave open the conditions for positivity
+in the purely singular case. We determine the possible rates on one
+fixed countable frequency set, even with a spectral mass at small
+frequencies that decays faster than every power.
+
+\begin{theorem}\label{range}
+For any $0\le A\le B\le\infty$ there is a centered stationary Gaussian
+process of variance one whose spectral measure consists of positive
+atoms at each of $\pm j^{-4}$, $j\ge1$, and no other mass. It satisfies
+\[
+ \rho([-\eps,\eps])=O_m(\eps^m)\qquad(m>0).
+\]
+Its paths are almost surely entire and uniformly almost periodic on
+the real line. For both $E=\R$ and $E=\Z$, the set of subsequential
+limits of $F_E(T)/T$ as $T\to\infty$ is $[A,B]$. In fact
+$F_\Z(T)=F_\R(T)+o(T)$.
+\end{theorem}
+
+For example, any strictly positive finite exponent is possible. For these
+same processes, at every fixed negative level the exponent is zero and
+at every fixed positive level it is infinite. We give the proof of
+these assertions at the end of the paper.
+
+\begin{theorem}\label{profile}
+Let $h$ be measurable on $[0,\infty)$ with
+\[
+ (1+t)^{-1/10}\le h(t)\le C\log(2+t),\qquad
+ \cost(T)=\int_0^T h(t)\,\dd t .
+\]
+There is a process with the spectral and path properties of
+Theorem~\ref{range} for which, simultaneously,
+\begin{equation}\label{both}
+ F_E(T)=\cost(T)+O_C\big(T^{4/5}\log(2+T)\big)
+       \qquad(E=\R,\Z,\quad T\to\infty).
+\end{equation}
+\end{theorem}
+
+The spectral weights are chosen using only finite-dimensional
+deterministic problems. If the first $n$ frequencies alone cannot give
+a positive function on a particular interval, persistence forces all
+their Gaussian coefficients down to the scale of the remaining tail.
+Shortening the interval slightly gives the opposite estimate by placing
+the coefficients around those of a positive trigonometric polynomial.
+The main point in comparing the two estimates is to keep the loss from
+near cancellation small relative to the length of the interval.
+
+\section{The shortest annihilating interval}
+
+Write $\lambda_j=j^{-4}$ and
+\[
+ V_n(t)=(\cos(\lambda_j t),\sin(\lambda_j t))_{1\le j\le n}\in\R^{2n}.
+\]
+Let $L_n$ be the least $L\ge0$ such that $0\in\co V_n([0,L])$, and put
+$L_0=0$. Equivalently a probability measure on $[0,L]$ has Fourier
+transform vanishing at all $\lambda_1,\ldots,\lambda_n$. When the
+condition holds for some $L$, the least such length is attained by
+weak compactness. For $L<L_n$, strict separation gives a polynomial
+$P=b\cdot V_n$ positive throughout $[0,L]$. For $L\ge L_n$, no such
+polynomial exists, also on translated intervals by rotation of the
+coefficient pairs.
+
+\begin{lemma}\label{length}
+There are absolute constants $c,C>0$ such that
+\[
+ c n^5\le L_n\le C n^5,\qquad 0\le L_n-L_{n-1}\le\pi n^4 .
+\]
+\end{lemma}
+\begin{proof}
+Convolve an annihilating probability for $n-1$ with equal masses at
+$0$ and $\pi n^4$, starting with the point mass at zero. This proves
+existence and the increment bound. For the lower bound let $g$ be the
+Fourier transform of a probability realizing $L_n$. Then $g(0)=1$ and
+$|g(z)|\le e^{L_n|z|}$. There are at least $n/2$ distinct zeros of
+modulus at most $16n^{-4}$ from $j\ge n/2$. Jensen's formula in the disk
+of radius $32n^{-4}$ gives $(n/2)\log2\le32n^{-4}L_n$.
+\end{proof}
+
+Write $\|b\|_*=\max_{j\le n}|b_j|$ with $b_j\in\R^2$ the coefficient
+pair of frequency $\lambda_j$ and $|\cdot|$ Euclidean norm. There is a
+sequence $D_n=\exp(C_0 n\log(2n))$ such that every $P=b\cdot V_n$
+satisfies
+\begin{equation}\label{recover}
+ \|b\|_*\le D_n\max_{0\le k<2n}|P(x+k)|,\qquad x\in\R ,
+\end{equation}
+where $k$ is integral. Indeed the $2n$ complex nodes
+$e^{\pm\mathrm i\lambda_j}$ have mutual distances at least $c n^{-5}$.
+To isolate one exponential coefficient, use the coefficients of its
+Lagrange interpolation polynomial as weights on the $2n$ values.
+The sum of the absolute weights is at most $(2n^5/c)^{2n-1}$ by the
+product formula. Translation changes only the phases. This proves
+\eqref{recover} after allowing for the factor two between real and
+complex coefficients.
+
+\begin{lemma}\label{positive}
+If $T+2n<L_n$, there is a $P=b\cdot V_n$ with $\|b\|_*\le1$ and
+$P\ge1/(2nD_n)$ throughout $[0,T]$.
+\end{lemma}
+\begin{proof}
+Choose a strictly positive polynomial on $[0,T+2n]$ and normalize its
+coefficient norm to one. Average its translates by $k=0,\ldots,2n-1$.
+The coefficients do not increase in norm, and at every point at least
+one value in the average is at least $1/D_n$ by \eqref{recover}.
+\end{proof}
+
+\section{From integer samples to a positive polynomial}
+
+\begin{lemma}\label{sample}
+Suppose $n$ is sufficiently large, $T\ge L_n+8n^2$ and
+$P=b\cdot V_n$ satisfies $P(k)\ge -u$ at all integers in $[0,T]$,
+where $u\ge0$. Then
+\[
+ \|b\|_*\le C n^2 D_n u .
+\]
+\end{lemma}
+\begin{proof}
+Normalize $\|b\|_*=1$, the zero case being immediate, and put $m=n^2$.
+Consider the nonnegative kernel
+\[
+ K_m(x)=\left(\frac{\sin(x/m)}{x/m}\right)^{2m},\qquad K_m(0)=1 .
+\]
+Its Fourier transform is supported in $[-2,2]$ by convolution of
+uniform densities. Thus
+\[
+ Q(x)=\sum_{k\in\Z}K_m(x-k)P(k)
+\]
+is again a real linear combination of the entries of $V_n(x)$. Indeed
+for $|\lambda|\le1$ the continuous periodic function
+$\sum_k K_m(x-k)e^{-\mathrm i\lambda(x-k)}$ has Fourier coefficients
+$\widehat K_m(\lambda+2\pi l)$, $l\in\Z$, with
+$\widehat K_m(v)=\int K_m(t)e^{-\mathrm i vt}\dd t$.
+Only the constant term can be nonzero.
+
+The sum of the kernel over integer translates is bounded by $C m$,
+and the part with $|x-k|\ge4m$ by $C m\,4^{-2m}$, using
+$K_m(y)\le\min(1,(m/|y|)^{2m})$ and integral comparison.
+For $|y|\le2n$ one has $K_m(y)\ge c>0$ by
+$\log(\sin z/z)\ge-C z^2$ near zero. For each
+$x\in[4m,T-4m]$, take the $2n$ consecutive integers starting at
+$\lfloor x\rfloor$. By \eqref{recover} one sample has absolute value at
+least $1/D_n$. If $u<1/D_n$ it is positive. Since $|P|\le n$ everywhere,
+\[
+ Q(x)\ge c/D_n-C m u-C n m\,4^{-2m}.
+\]
+The last term is $o(1/D_n)$. If $u<c'/(mD_n)$ for a sufficiently small
+absolute $c'$, the polynomial $Q$ is positive on an interval of length
+at least $L_n$, a contradiction. Rescaling proves the lemma.
+\end{proof}
+\section{Choosing the masses}
+
+Set $a_1=0$, and for $n\ge1$ put
+\begin{equation}\label{weights}
+ a_{n+1}-a_n=\frac{\cost(L_n)-\cost(L_{n-1})}{2n},\qquad
+ \sigma_n=e^{-a_n}.
+\end{equation}
+The sequence $a_n$ is nondecreasing. The identity that determines the
+cost of constraining the coefficients is
+\begin{equation}\label{identity}
+ 2\sum_{j\le n}(a_{n+1}-a_j)=\cost(L_n).
+\end{equation}
+It follows by taking successive differences. For all sufficiently large
+$n$,
+\begin{equation}\label{tail}
+ a_n\ge c n^{7/2},\qquad
+ \sum_{j>Kn}\sigma_j\le \sigma_{n+1}\exp(-c n^{7/2})
+\end{equation}
+for a fixed integer $K$. In fact
+$a_{n+1}\ge\cost(L_n)/(2n)$ and $\cost(L_n)\ge c n^{9/2}$.
+For $j>Kn$ choose $K$ large enough that $L_n\le L_{j-1}/2$ by
+Lemma~\ref{length}. Then
+\[
+ a_j-a_{n+1}\ge
+ \frac{\cost(L_{j-1})-\cost(L_n)}{2j}\ge c j^{7/2}.
+\]
+Summation gives \eqref{tail}.
+
+Let $Z_j$ be independent standard normal vectors in $\R^2$. Before
+normalizing the variance, take
+\[
+ X(t)=\sum_{j\ge1}\sigma_j Z_j\cdot
+                 (\cos(\lambda_jt),\sin(\lambda_jt)).
+\]
+This is stationary by rotational invariance, with spectral masses
+$\sigma_j^2/2$ at each of $\pm\lambda_j$. Almost surely
+$\sum_j\sigma_j|Z_j|<\infty$, giving uniform convergence on the real
+line and on every compact subset of the complex plane. This proves the
+path properties, and \eqref{tail} gives the spectral bound. Rescaling to
+variance one leaves both zero-level probabilities unchanged.
+
+\begin{proposition}\label{costprop}
+For all sufficiently large $n$,
+\begin{align}
+ T\ge L_n+8n^2&\quad\Longrightarrow\quad
+ F_\Z(T)\ge\cost(L_n)-C n^2\log(2n),\label{lower}\\
+ T+2n<L_n&\quad\Longrightarrow\quad
+ F_\R(T)\le\cost(L_{n-1})+C n^2\log(2n).\label{upper}
+\end{align}
+\end{proposition}
+\begin{proof}
+For \eqref{lower} put $U=\sum_{j>n}\sigma_j|Z_j|$. By
+Lemma~\ref{sample}, persistence forces each of the first $n$ coefficient
+pairs to have norm at most $C n^2D_n U$. Conditional on the tail, the
+probability of all these constraints is bounded by
+\[
+ (C n^2D_n U)^{2n}\prod_{j\le n}\sigma_j^{-2},
+\]
+using the bounded Gaussian density. By \eqref{tail} and Minkowski's
+inequality, $\|U\|_{2n}\le C\sqrt n\sum_{j>n}\sigma_j
+\le C n^{3/2}\sigma_{n+1}$. Take expectations and use \eqref{identity}.
+
+For \eqref{upper} choose the coefficients $b_j$ of
+Lemma~\ref{positive}, and set $b_j=0$ for $n<j\le Kn$.
+Set $\eta=(8Kn^2D_n)^{-1}$. Require
+\[
+ |\sigma_j Z_j-\sigma_n b_j|\le\eta\sigma_n,\qquad j\le Kn .
+\]
+For $j\le n$ the center in standard Gaussian coordinates is in the
+unit disk and the radius is $\eta\sigma_n/\sigma_j\le1$.
+The probability is at least $c\eta^2(\sigma_n/\sigma_j)^2$.
+For $n<j\le Kn$ it is at least $c\eta^2$ since the center is zero.
+Independently the tail beyond $Kn$ has absolute sum at most
+$\sigma_n/(8nD_n)$ with probability at least $1/2$, by \eqref{tail}
+and Markov's inequality. The total error from the polynomial multiplied
+by $\sigma_n$ is at most $\sigma_n/(4nD_n)$, less than its minimum.
+Multiplying the probabilities gives \eqref{upper} by \eqref{identity}
+at $n-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{profile}]
+Use the largest $n$ with $L_n+8n^2\le T$ in \eqref{lower}, and
+the least $N$ with $T+2N<L_N$ in \eqref{upper}. Both indices are
+comparable to $T^{1/5}$ by Lemma~\ref{length}. By the increment bound,
+\[
+ |T-L_n|+|T-L_{N-1}|\le C T^{4/5}.
+\]
+For the second term use $L_{N-1}\le T+2(N-1)$ and $L_N>T$.
+The bound on $h$ gives \eqref{both} since $F_\Z(T)\le F_\R(T)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{range}]
+Take $h(t)=(1+t)^{-1/10}+g(t)$. If $A=B$ is finite take $g=A$,
+and if $A=\infty$ take $g(t)=\log(2+t)$. Otherwise choose
+$t_j=\exp(j^2)$ for $j\ge1$, set $g=0$ before $t_1$, and take
+$g$ constant on each $[t_j,t_{j+1})$, alternating between $A$ and
+$B$ when $B<\infty$, or between $A$ and $A+j$ when $B=\infty$.
+Then $\cost(t_{j+1})/t_{j+1}$ differs from the last constant by
+$o(1)$ because $(1+j)t_j/t_{j+1}\to0$. The lower and upper limits
+are $A,B$ by averaging. Continuity gives all intermediate values,
+also along integer times since the averages change by $o(1)$ on
+intervals of length one at large times. Apply Theorem~\ref{profile}.
+\end{proof}
+
+Finally, $\sum_j\sigma_j|Z_j|$ has positive probability to lie below
+any fixed positive number, by separating a finite sum and its tail.
+This proves the assertion about negative levels. For a fixed positive
+level, average the first $\lfloor T\rfloor$ integer samples. The variance
+of their mean is at most $C T^{-2}\sum_j\sigma_j^2\lambda_j^{-2}$
+by summing a geometric progression. This series is finite.
+The Gaussian tail bound gives a cost of at least $cT^2$ for both
+observations, proving the assertion at positive levels.
+
+\begin{thebibliography}{9}
+\bibitem{FFM}
+N.~D.~Feldheim, O.~N.~Feldheim and S.~Mukherjee,
+\href{https://doi.org/10.1002/cpa.22255}{Persistence and ball exponents for Gaussian stationary processes},
+\emph{Comm. Pure Appl. Math.} \textbf{78} (2025), 1949--2000.
+Numbering refers to the
+\href{https://u.cs.biu.ac.il/~feldhen/Papers/FFM.pdf}{authors' manuscript}.
+\end{thebibliography}
+\end{document}
