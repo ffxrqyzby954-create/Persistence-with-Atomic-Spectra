@@ -25,7 +25,7 @@ is exactly $[A,B]$, simultaneously for $E=\mathbb R$ and $E=\mathbb Z$. In parti
 
 The [companion paper on barrier exponents](https://github.com/ffxrqyzby954-create/Gaussian-Barrier-Exponents) treats a different regime. Here the density at zero is zero and the barrier touches zero. The proof is self-contained.
 
-This is an AI-assisted, unrefereed proof. Independent checks of the sampling lemma and the two probability estimates are welcome.
+This proof has not been peer reviewed. Independent checks of the sampling lemma and the two probability estimates are welcome.
 
 Build with `latexmk -pdf Atomic_Persistence.tex` using TeX Live.
 
